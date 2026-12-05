@@ -39,4 +39,31 @@ public class PaymentsController : ControllerBase
 
         return Created($"/api/payments/{payment.Id}", response);
     }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<PaymentResponse>> GetById(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        var payment = await _paymentService.GetByIdAsync(
+            id,
+            cancellationToken);
+
+        if (payment is null)
+            return NotFound();
+
+        var response = new PaymentResponse
+        {
+            Id = payment.Id,
+            GatewayPaymentId = payment.GatewayPaymentId,
+            Amount = payment.Amount,
+            Currency = payment.Currency,
+            Reference = payment.Reference,
+            Status = payment.Status,
+            PixCode = payment.PixCode,
+            CreatedAt = payment.CreatedAt
+        };
+
+        return Ok(response);
+    }
 }
