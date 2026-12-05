@@ -1,0 +1,42 @@
+using Microsoft.AspNetCore.Mvc;
+using PayFlow.Api.DTOs;
+using PayFlow.Api.Services.Interfaces;
+
+namespace PayFlow.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class PaymentsController : ControllerBase
+{
+    private readonly IPaymentService _paymentService;
+
+    public PaymentsController(IPaymentService paymentService)
+    {
+        _paymentService = paymentService;
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<PaymentResponse>> Create(
+        [FromBody] CreatePaymentRequest request,
+        CancellationToken cancellationToken)
+    {
+        var payment = await _paymentService.CreatePixPaymentAsync(
+            request.Amount,
+            request.Reference,
+            cancellationToken);
+
+        var response = new PaymentResponse
+        {
+            Id = payment.Id,
+            GatewayPaymentId = payment.GatewayPaymentId,
+            Amount = payment.Amount,
+            Currency = payment.Currency,
+            Reference = payment.Reference,
+            Status = payment.Status,
+            PixCode = payment.PixCode,
+            CreatedAt = payment.CreatedAt
+        };
+
+        return Created($"/api/payments/{payment.Id}", response);
+    }
+}
