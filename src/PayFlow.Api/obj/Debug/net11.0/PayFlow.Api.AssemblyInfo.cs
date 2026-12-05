@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PayFlow.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04a9cd98d628d136b3b4e3367b11ec29beade80e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2fe8c88b9924428c9622c2c236d204acf02cc5cd")]
 [assembly: System.Reflection.AssemblyProductAttribute("PayFlow.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PayFlow.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
