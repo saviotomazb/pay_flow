@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PayFlow.Api.DTOs;
 using PayFlow.Api.Services.Interfaces;
+using System.Net.Http;
 
 namespace PayFlow.Api.Controllers;
 
@@ -20,10 +21,22 @@ public class PaymentsController : ControllerBase
         [FromBody] CreatePaymentRequest request,
         CancellationToken cancellationToken)
     {
-        var payment = await _paymentService.CreatePixPaymentAsync(
-            request.Amount,
-            request.Reference,
-            cancellationToken);
+        PayFlow.Api.Entities.Payment payment;
+
+        try
+        {
+            payment = await _paymentService.CreatePixPaymentAsync(
+                request.Amount,
+                request.Reference,
+                cancellationToken);
+        }
+        catch (HttpRequestException)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status502BadGateway,
+                title: "Payment gateway error",
+                detail: "The payment gateway could not process the request.");
+        }
 
         var response = new PaymentResponse
         {
